@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a1013">
+<meta name="theme-color" content="#142443">
 <meta name="description" content="Mohanish K V — AI engineer, technical trainer and builder. An interactive portfolio.">
 <title>Mohanish K V — Portfolio in Motion</title>
 <link rel="stylesheet" href="style.css">
@@ -14,7 +14,7 @@
 <div class="world" aria-hidden="true"><div class="world-grid"></div><canvas id="scene"></canvas><div class="vignette"></div></div>
 <header>
 <a class="brand" href="#home" aria-label="Mohanish KV home"><span class="mark">MK<span>V</span></span><span class="brand-text">MOHANISH K V</span></a>
-<nav aria-label="Portfolio sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#lab">Lab</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Portfolio sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#lab">Archive</a><a href="#contact">Contact</a></nav>
 <button id="motionToggle" aria-label="Pause animation" aria-pressed="false" class="motion-toggle"><span class="status-dot"></span><span id="motionText">Live</span></button>
 </header>
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
@@ -26,10 +26,10 @@
   <h1>Mohanish<br><span>K V.</span></h1>
   <p class="hero-sub">Building at the intersection of <strong>intelligence, people &amp; technology.</strong></p>
   <p class="intro">AI engineering experience. A technical trainer’s perspective. A curious builder’s mindset, with an interest in the people and products that make technology matter.</p>
-  <div class="actions"><a class="primary" href="#work">Explore my work</a><a class="secondary" href="#lab">Live demos</a><a class="secondary" href="https://github.com/kv-mohanish" target="_blank" rel="noopener">GitHub</a></div>
+  <div class="actions"><a class="primary" href="#work">Explore featured work</a><a class="secondary" href="#lab">Project archive</a><a class="secondary" href="https://github.com/kv-mohanish" target="_blank" rel="noopener">GitHub</a></div>
   <p class="scroll-cue"><span></span> Scroll to explore the story</p>
  </div>
- <div class="scene-caption"><span class="scene-label">CORE / 01</span><span>INTELLIGENCE IN MOTION</span></div>
+ <div class="scene-caption"><span class="scene-label">WORLD / 01</span><span>INTELLIGENCE IN MOTION</span></div>
 </section>
 <section id="about" class="chapter about" data-scene="1">
  <div class="content glass">
@@ -71,25 +71,25 @@
 </section>
 <section id="work" class="chapter projects" data-scene="4">
  <div class="content wide">
-  <p class="kicker"><span class="tiny-cross">+</span> SELECTED WORK / BUILT PROJECTS</p>
+  <p class="kicker"><span class="tiny-cross">+</span> FEATURED WORK / LEVEL 05</p>
   <h2>Things I've built.</h2>
-  <p class="lead">Experiments in machine learning, product discovery and backend engineering.</p>
-  <div class="project-grid">
+  <p class="lead">A trained computer-vision prototype and three live, interactive engineering demos. Each is a different way to make technology useful.</p>
+  <div class="project-grid featured-grid">
    <article class="project"><div class="project-art lens"><div class="lens-ring"></div><div class="scan"></div><span>VISION MODULE</span></div><div class="project-body"><span class="pill done"><i></i> Built project</span><h3>Verity · Visual Anomaly Lab</h3><p>A computer-vision ML engineering project with trained-model inference, a versioned API, evaluation tooling and a Docker deployment.</p><div class="tags"><span>TensorFlow / VGG16</span><span>One-Class SVM</span><span>Flask</span><span>Docker</span></div><details><summary>Project details</summary><p>Uses VGG16 embeddings, StandardScaler and One-Class SVM to evaluate image anomalies. Includes model-integrity checks, validated image uploads, evaluation and calibration tools, downloadable reports, and automated API, browser and container tests. Research prototype: anomaly scores are not proof of manipulation, and real-world deepfake accuracy is not independently validated.</p></details><a class="textlink" href="https://github.com/kv-mohanish/deepfake-anamoly-detector" target="_blank" rel="noopener">View repository</a></div></article>
-   <article class="project"><div class="project-art commerce"><div></div><div></div><div></div><span>DISCOVERY ENGINE</span></div><div class="project-body"><span class="pill done"><i></i> Built prototype</span><h3>AI Shopping Recommender</h3><p>Interactive product discovery with conversational recommendations and review summarization.</p><div class="tags"><span>Python</span><span>Streamlit</span><span>GenAI</span></div><details><summary>Project details</summary><p>A prototype combining a recommendation flow, review summaries and a chatbot. Designed to help users explore products and understand relevant feedback in one interface.</p></details></div></article>
-   <article class="project"><div class="project-art flight"><div></div><div></div><div></div><span>BACKEND SYSTEM</span></div><div class="project-body"><span class="pill done"><i></i> Built project</span><h3>Flight Booking API</h3><p>A structured REST backend for flight booking functionality and data persistence.</p><div class="tags"><span>ASP.NET Core</span><span>ADO.NET</span><span>SQL Server</span></div><details><summary>Project details</summary><p>A REST API with SQL Server stored procedures, an in-memory demo mode, input validation and tested CRUD operations. Includes a console client and automated .NET build and smoke checks.</p></details><a class="textlink" href="https://github.com/kv-mohanish/flight-app" target="_blank" rel="noopener">View repository</a></div></article>
+   <article class="project"><div class="project-art graph-art"><div class="arcade-icon graph"><span></span><span></span><span></span></div><span>TALENT INTELLIGENCE</span></div><div class="project-body"><span class="pill done"><i></i> Built prototype</span><h3>TalentGraph</h3><p>Explainable, deterministic skill coverage across synthetic candidate profiles, with a role library and manually managed pipeline.</p><div class="tags"><span>React 19</span><span>Vite</span><span>JavaScript</span></div><div class="project-links"><a class="demo-link" href="https://talentgraph-sepia.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo</a><a class="textlink" href="https://github.com/kv-mohanish/mohanish-portfolio/tree/main/projects/talentgraph" target="_blank" rel="noopener noreferrer">Source</a></div></div></article>
+   <article class="project"><div class="project-art atlas-art"><div class="arcade-icon atlas"><span></span><span></span><span></span></div><span>AGENT WORKFLOW</span></div><div class="project-body"><span class="pill done"><i></i> Built prototype</span><h3>Atlas Agents</h3><p>Local, deterministic multi-agent orchestration: route objectives, retrieve supplied evidence, and inspect cited reports and execution traces. No LLM calls.</p><div class="tags"><span>Node.js</span><span>Serverless API</span><span>JavaScript</span></div><div class="project-links"><a class="demo-link" href="https://mohanish-atlas-agent.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo</a><a class="textlink" href="https://github.com/kv-mohanish/mohanish-portfolio/tree/main/projects/atlas-agents" target="_blank" rel="noopener noreferrer">Source</a></div></div></article>
+   <article class="project"><div class="project-art signal-art"><div class="arcade-icon pulse"><span></span><span></span><span></span></div><span>TRACE OBSERVATORY</span></div><div class="project-body"><span class="pill done"><i></i> Built prototype</span><h3>Signal Observatory</h3><p>Explore synthetic or locally imported request traces, latency, errors, estimated token costs, supplied-quality metrics and configurable thresholds.</p><div class="tags"><span>ES Modules</span><span>CSS</span><span>Trace analysis</span></div><div class="project-links"><a class="demo-link" href="https://mohanish-signal-observatory.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo</a><a class="textlink" href="https://github.com/kv-mohanish/mohanish-portfolio/tree/main/projects/signal-observatory" target="_blank" rel="noopener noreferrer">Source</a></div></div></article>
   </div>
  </div>
 </section>
 <section id="lab" class="chapter right lab" data-scene="5">
  <div class="content wide">
-  <p class="kicker"><span class="tiny-cross">+</span> PROJECT LAB / BUILT PROTOTYPES</p>
-  <h2>Ideas in motion.</h2>
-  <p class="lead">Explore three live, tested applications. These prototypes use synthetic data and deterministic workflows rather than live AI services.</p>
-  <div class="lab-list">
-   <article><div class="lab-icon graph"><span></span><span></span><span></span></div><div><span class="pill done"><i></i> Built prototype</span><h3>TalentGraph</h3><p>An explainable talent intelligence workspace with synthetic profiles, role-specific skill coverage, transparent matching criteria and a manually managed pipeline.</p><span class="micro">REACT 19 / VITE / DETERMINISTIC JAVASCRIPT</span><a class="textlink" href="https://talentgraph-sepia.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a> &nbsp;·&nbsp; <a class="textlink" href="https://github.com/kv-mohanish/mohanish-portfolio/tree/main/projects/talentgraph" target="_blank" rel="noopener">View source</a></div></article>
-   <article><div class="lab-icon atlas"><span></span><span></span><span></span></div><div><span class="pill done"><i></i> Built prototype</span><h3>Atlas Agents</h3><p>A deterministic multi-agent workflow engine that routes objectives, retrieves supplied evidence, analyses source observations, and creates cited reports with a transparent execution trace. No LLM calls.</p><span class="micro">NODE.JS / VANILLA JAVASCRIPT / SERVERLESS API</span><a class="textlink" href="https://mohanish-atlas-agent.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a> &nbsp;·&nbsp; <a class="textlink" href="https://github.com/kv-mohanish/mohanish-portfolio/tree/main/projects/atlas-agents" target="_blank" rel="noopener">View source</a></div></article>
-   <article><div class="lab-icon pulse"><span></span><span></span><span></span></div><div><span class="pill done"><i></i> Built prototype</span><h3>Signal Observatory</h3><p>An interactive dashboard for inspecting synthetic or locally imported request traces, exploring latency, errors, token cost and supplied-quality metrics, and configuring deterministic alert thresholds.</p><span class="micro">JAVASCRIPT ES MODULES / CSS / LOCAL TRACE ANALYSIS</span><a class="textlink" href="https://mohanish-signal-observatory.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a> &nbsp;·&nbsp; <a class="textlink" href="https://github.com/kv-mohanish/mohanish-portfolio/tree/main/projects/signal-observatory" target="_blank" rel="noopener">View source</a></div></article>
+  <p class="kicker"><span class="tiny-cross">+</span> PROJECT ARCHIVE / LEVEL 06</p>
+  <h2>Earlier experiments.</h2>
+  <p class="lead">A few earlier builds that shaped how I think about products and engineering.</p>
+  <div class="lab-list archive-list">
+   <article><div class="lab-icon archive-commerce" aria-hidden="true"><span></span><span></span><span></span></div><div><span class="pill archive"><i></i> Earlier prototype</span><h3>AI Shopping Recommender</h3><p>Interactive product discovery with conversational recommendations and review summarization.</p><span class="micro">PYTHON / STREAMLIT / GENAI</span></div></article>
+   <article><div class="lab-icon archive-flight" aria-hidden="true"><span></span><span></span><span></span></div><div><span class="pill archive"><i></i> Earlier project</span><h3>Flight Booking API</h3><p>Structured REST API with SQL Server stored procedures, in-memory demo mode, input validation and tested CRUD operations.</p><span class="micro">ASP.NET CORE / ADO.NET / SQL SERVER</span><a class="textlink" href="https://github.com/kv-mohanish/flight-app" target="_blank" rel="noopener noreferrer">View repository</a></div></article>
   </div>
  </div>
 </section>

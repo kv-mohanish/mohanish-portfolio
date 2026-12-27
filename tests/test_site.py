@@ -30,14 +30,24 @@ class TestPortfolio(unittest.TestCase):
                 if url.fragment:
                     self.assertIn(url.fragment, parser.ids, ref)
 
-    def test_content_and_lab_labels(self):
+    def test_featured_and_archive_projects(self):
         html = (ROOT / "index.html").read_text()
         self.assertIn("Thaniya Technologies", html)
         self.assertIn("Technical Trainer", html)
         self.assertNotIn("IEEE", html)
         self.assertNotIn("Srinivas Institute", html)
-        lab = html.split('<section id="lab"', 1)[1].split("</section>", 1)[0]
-        self.assertEqual(lab.count("Built prototype"), 3)
+        featured = html.split('<section id="work"', 1)[1].split("</section>", 1)[0]
+        archive = html.split('<section id="lab"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(featured.count('class="project"'), 4)
+        self.assertEqual(featured.count("Built prototype"), 3)
+        for title in ("Verity", "TalentGraph", "Atlas Agents", "Signal Observatory"):
+            self.assertIn(title, featured)
+            self.assertNotIn(title, archive)
+        for title in ("AI Shopping Recommender", "Flight Booking API"):
+            self.assertIn(title, archive)
+            self.assertNotIn(title, featured)
+        for url in ("https://talentgraph-sepia.vercel.app/", "https://mohanish-atlas-agent.vercel.app/", "https://mohanish-signal-observatory.vercel.app/"):
+            self.assertEqual(featured.count(url), 1)
         self.assertNotIn("Concept · not built yet", html)
         for project in ("talentgraph", "atlas-agents", "signal-observatory"):
             self.assertIn(f"https://github.com/kv-mohanish/mohanish-portfolio/tree/main/projects/{project}", html)
