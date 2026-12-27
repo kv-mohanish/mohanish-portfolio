@@ -106,3 +106,14 @@ h2{letter-spacing:-.025em;word-spacing:.045em;line-height:1.12}
   .hero-sub{letter-spacing:0;word-spacing:.035em;line-height:1.4}
   .intro,.lead,.experience p,.experience li,.project-body p,.lab-list p{letter-spacing:.005em;word-spacing:.025em;line-height:1.65}
 }
+
+@media(max-width:870px){
+  h1,h2,h3{overflow-wrap:anywhere;min-width:0}
+  .lab-list article{grid-template-columns:55px minmax(0,1fr)}
+  .lab-list article>div{min-width:0}
+}
+@media(max-width:360px){
+  h2{font-size:28px}
+  .contact h2{font-size:38px}
+  .experience h3,.project h3,.lab-list h3{font-size:21px}
+}
