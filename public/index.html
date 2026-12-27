@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1013">
+<meta name="description" content="Mohanish K V — AI engineer, technical trainer and builder. An interactive portfolio.">
+<title>Mohanish K V — Portfolio in Motion</title>
+<link rel="stylesheet" href="style.css">
+<script src="motion.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="world" aria-hidden="true"><div class="world-grid"></div><canvas id="scene"></canvas><div class="vignette"></div></div>
+<header>
+<a class="brand" href="#home" aria-label="Mohanish KV home"><span class="mark">MK<span>V</span></span><span class="brand-text">MOHANISH K V</span></a>
+<nav aria-label="Portfolio sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#lab">Lab</a><a href="#contact">Contact</a></nav>
+<button id="motionToggle" aria-label="Pause animation" aria-pressed="false" class="motion-toggle"><span class="status-dot"></span><span id="motionText">Live</span></button>
+</header>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+<aside class="scene-index" aria-hidden="true"><span id="chapter">01</span><span>/ 06</span><div></div><span id="sceneName">ORIGIN</span></aside>
+<main id="main">
+<section id="home" class="chapter hero" data-scene="0">
+ <div class="content hero-content">
+  <p class="kicker"><span class="tiny-cross">+</span> MANGALURU, INDIA &nbsp; / &nbsp; PORTFOLIO 2026</p>
+  <h1>Mohanish<br><span>K V.</span></h1>
+  <p class="hero-sub">Building at the intersection of <strong>intelligence, people &amp; technology.</strong></p>
+  <p class="intro">AI engineering experience. A technical trainer’s perspective. A curious builder’s mindset, with an interest in the people and products that make technology matter.</p>
+  <div class="actions"><a class="primary" href="#work">Explore my work</a><a class="secondary" href="https://github.com/kv-mohanish" target="_blank" rel="noopener">GitHub</a></div>
+  <p class="scroll-cue"><span></span> Scroll to explore the story</p>
+ </div>
+ <div class="scene-caption"><span class="scene-label">CORE / 01</span><span>INTELLIGENCE IN MOTION</span></div>
+</section>
+<section id="about" class="chapter about" data-scene="1">
+ <div class="content glass">
+  <p class="kicker"><span class="tiny-cross">+</span> PROFILE / FOUNDATIONS</p>
+  <h2>Curiosity is<br>the starting point.</h2>
+  <p class="lead">I work at the intersection of generative AI, cloud services, software development and technical training. I enjoy breaking down complex problems, explaining ideas clearly and making technology useful for real people.</p>
+  <div class="stats"><div><strong>AI</strong><small>Engineering</small></div><div><strong>Tech</strong><small>Training</small></div><div><strong>People</strong><small>Soft skills</small></div></div>
+  <div class="skillset" aria-label="Technical skills"><span>Python</span><span>C# / .NET</span><span>SQL</span><span>Azure AI Foundry</span><span>LangGraph</span><span>Agent orchestration</span><span>RAG</span><span>REST APIs</span></div>
+ </div>
+ <div class="scene-caption"><span class="scene-label">FORM / 02</span><span>KNOWLEDGE TAKES SHAPE</span></div>
+</section>
+<section id="experience" class="chapter right" data-scene="2">
+ <div class="content glass">
+  <p class="kicker"><span class="tiny-cross">+</span> EXPERIENCE / FIELD NOTES</p>
+  <h2>From ideas<br>to implementation.</h2>
+  <div class="experience">
+   <span class="pill done"><i></i> Professional experience</span>
+   <h3>Acuvate Software</h3>
+   <p class="role">Junior Software Engineer · GenAI / AIB &amp; Automation</p>
+   <p>Contributed to generative AI workflows, Azure AI Search configuration, agent orchestration and model evaluation. Supported clinical documentation and feedback classification use cases without exposing client data.</p>
+   <ul><li>Worked with Azure OpenAI, Azure AI Foundry and retrieval-augmented generation.</li><li>Tested multi-agent workflows using Microsoft Agent Framework and LangGraph.</li><li>Investigated integration issues and evaluated model responses with structured test inputs.</li></ul>
+  </div>
+ </div>
+ <div class="scene-caption"><span class="scene-label">SYSTEM / 03</span><span>CONNECTED COMPONENTS</span></div>
+</section>
+<section id="training" class="chapter community" data-scene="3">
+ <div class="content glass">
+  <p class="kicker"><span class="tiny-cross">+</span> EXPERIENCE / TEACHING &amp; MENTORSHIP</p>
+  <h2>Making technology<br>understandable.</h2>
+  <div class="experience">
+   <span class="pill done"><i></i> Professional experience</span>
+   <h3>Thaniya Technologies</h3>
+   <p class="role">Technical Trainer</p>
+   <p>Trained students in both technical and soft skills, helping them connect classroom concepts to practical problem-solving and develop confidence in communicating their ideas.</p>
+   <ul><li>Facilitated hands-on technical learning and explained complex concepts in accessible ways.</li><li>Guided students through learning exercises and problem-solving activities.</li><li>Delivered soft-skills training focused on communication, confidence and professional readiness.</li></ul>
+  </div>
+  <div class="skillset"><span>Technical training</span><span>Communication</span><span>Mentorship</span><span>Soft skills</span></div>
+ </div>
+</section>
+<section id="work" class="chapter projects" data-scene="4">
+ <div class="content wide">
+  <p class="kicker"><span class="tiny-cross">+</span> SELECTED WORK / BUILT PROJECTS</p>
+  <h2>Things I've built.</h2>
+  <p class="lead">Experiments in machine learning, product discovery and backend engineering.</p>
+  <div class="project-grid">
+   <article class="project"><div class="project-art lens"><div class="lens-ring"></div><div class="scan"></div><span>VISION MODULE</span></div><div class="project-body"><span class="pill done"><i></i> Built project</span><h3>Deepfake &amp; Image Anomaly Detector</h3><p>Visual feature extraction and unsupervised anomaly scoring for potentially manipulated images.</p><div class="tags"><span>VGG16</span><span>One-Class SVM</span><span>Flask</span></div><details><summary>Project details</summary><p>Extracted deep visual features using VGG16, normalized them with StandardScaler, and used a One-Class SVM to identify anomalies. Built a Flask API and Streamlit interface for uploading and interpreting images. Anomaly scores are not definitive proof of manipulation.</p></details><a class="textlink" href="https://github.com/kv-mohanish/deepfake-anamoly-detector" target="_blank" rel="noopener">View repository</a></div></article>
+   <article class="project"><div class="project-art commerce"><div></div><div></div><div></div><span>DISCOVERY ENGINE</span></div><div class="project-body"><span class="pill done"><i></i> Built prototype</span><h3>AI Shopping Recommender</h3><p>Interactive product discovery with conversational recommendations and review summarization.</p><div class="tags"><span>Python</span><span>Streamlit</span><span>GenAI</span></div><details><summary>Project details</summary><p>A prototype combining a recommendation flow, review summaries and a chatbot. Designed to help users explore products and understand relevant feedback in one interface.</p></details></div></article>
+   <article class="project"><div class="project-art flight"><div></div><div></div><div></div><span>BACKEND SYSTEM</span></div><div class="project-body"><span class="pill done"><i></i> Built project</span><h3>Flight Booking API</h3><p>A structured REST backend for flight booking functionality and data persistence.</p><div class="tags"><span>ASP.NET Core</span><span>ADO.NET</span><span>SQL Server</span></div><details><summary>Project details</summary><p>Created a REST API with database integration and stored procedures to handle flight booking operations. Explored backend architecture, data access and API-driven development.</p></details></div></article>
+  </div>
+ </div>
+</section>
+<section id="lab" class="chapter right lab" data-scene="5">
+ <div class="content wide">
+  <p class="kicker"><span class="tiny-cross">+</span> FUTURE LAB / CONCEPTS</p>
+  <h2>What's next?</h2>
+  <p class="lead">Three ambitious concepts I want to build. These are planned projects, not completed products.</p>
+  <div class="lab-list">
+   <article><div class="lab-icon graph"><span></span><span></span><span></span></div><div><span class="pill planned"><i></i> Concept · not built yet</span><h3>TalentGraph</h3><p>An explainable recruiter copilot that maps skills to role requirements, builds a candidate shortlist with evidence, and keeps humans responsible for decisions.</p><span class="micro">PROPOSED STACK: RAG / KNOWLEDGE GRAPH / HUMAN REVIEW</span></div></article>
+   <article><div class="lab-icon atlas"><span></span><span></span><span></span></div><div><span class="pill planned"><i></i> Concept · not built yet</span><h3>Atlas Agents</h3><p>A research workspace where specialized AI agents collaborate on source discovery, synthesis, fact checking and transparent citations.</p><span class="micro">PROPOSED STACK: LANGGRAPH / TOOL CALLING / EVALUATION</span></div></article>
+   <article><div class="lab-icon pulse"><span></span><span></span><span></span></div><div><span class="pill planned"><i></i> Concept · not built yet</span><h3>Signal Observatory</h3><p>A model-quality dashboard for tracking groundedness, latency and failure modes across AI workflows, with reproducible evaluations.</p><span class="micro">PROPOSED STACK: PYTHON / TRACE ANALYSIS / VISUALIZATION</span></div></article>
+  </div>
+ </div>
+</section>
+<section id="contact" class="chapter contact" data-scene="0">
+ <div class="content">
+  <p class="kicker"><span class="tiny-cross">+</span> CONNECTION / NEXT CHAPTER</p>
+  <h2>Let's build<br><span>something.</span></h2>
+  <p class="lead">AI, products, people, and unexpected ideas. Always curious about what’s possible.</p>
+  <div class="actions"><a class="primary" href="https://www.linkedin.com/in/mohanish-kv" target="_blank" rel="noopener">LinkedIn</a><a class="secondary" href="https://github.com/kv-mohanish" target="_blank" rel="noopener">GitHub</a><a class="secondary" href="mailto:kvmohanish@gmail.com">Email</a></div>
+  <p class="micro">MOHANISH K V · MANGALURU · 2026</p>
+ </div>
+</section>
+</main>
+<footer><span>MOHANISH K V / PORTFOLIO</span><a href="#home">Back to top</a></footer>
+</body>
+</html>
