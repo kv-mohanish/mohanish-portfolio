@@ -67,13 +67,16 @@ try:
             phone = browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce", is_mobile=True, has_touch=True)
             phone.goto(URL, wait_until="networkidle")
             assert phone.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
-            assert phone.locator("h2, h3").evaluate_all("""headings => headings.every(h => {
-                const style = getComputedStyle(h);
-                return parseFloat(style.letterSpacing) >= 0 &&
-                       parseFloat(style.wordSpacing) > 0 &&
-                       parseFloat(style.lineHeight) >= parseFloat(style.fontSize) &&
-                       h.scrollWidth <= h.clientWidth + 2;
-            })"""), width
+            bad = phone.locator("h2, h3").evaluate_all("""headings => headings.flatMap(h => {
+                const s = getComputedStyle(h);
+                const tracking = s.letterSpacing === "normal" ? 0 : parseFloat(s.letterSpacing);
+                const line = s.lineHeight === "normal" ? parseFloat(s.fontSize) * 1.2 : parseFloat(s.lineHeight);
+                return tracking >= 0 && parseFloat(s.wordSpacing) > 0 &&
+                       line >= parseFloat(s.fontSize) && h.scrollWidth <= h.clientWidth + 2
+                    ? [] : [{text:h.textContent, letter:s.letterSpacing, word:s.wordSpacing,
+                              line:s.lineHeight, font:s.fontSize, scroll:h.scrollWidth, width:h.clientWidth}];
+            })""")
+            assert not bad, (width, bad)
             phone.close()
         assert not errors,errors
         browser.close()
