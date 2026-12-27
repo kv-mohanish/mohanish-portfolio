@@ -1,0 +1,9 @@
+{
+  "name": "atlas-agents",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A deterministic, evidence-grounded multi-agent orchestration workspace",
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {"start": "node server.js", "test": "node --test", "check": "node --check public/app.js"}
+}

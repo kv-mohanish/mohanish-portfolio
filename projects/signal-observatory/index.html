@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07101c"><meta name="description" content="Explore synthetic LLM request traces, deterministic evaluation and configurable alerts.">
+<title>Signal Observatory | AI Trace Analytics</title>
+<link rel="icon" href="./public/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="16" cy="16" rx="7" ry="12" transform="rotate(37 16 16)" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="23" cy="9" r="3" fill="currentColor"/></svg></span><span>signal<span class="brand-accent">.</span><small>OBSERVATORY</small></span></a>
+    <div class="workspace"><span class="workspace-logo">S</span><div><strong>Sandbox</strong><small>Local workspace</small></div><span class="dot"></span></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav aria-label="Sections">
+      <a href="#overview" class="nav-link active" data-nav="overview"><span>◉</span> Overview</a>
+      <a href="#traces" class="nav-link" data-nav="traces"><span>≋</span> Trace explorer</a>
+      <a href="#evaluations" class="nav-link" data-nav="evaluations"><span>◇</span> Evaluations</a>
+      <a href="#alerts" class="nav-link" data-nav="alerts"><span>△</span> Alert simulator <span id="nav-count" class="badge">0</span></a>
+    </nav>
+    <div class="nav-label lower">DATA</div>
+    <button class="nav-link" id="import-nav"><span>↑</span> Import JSON</button>
+    <button class="nav-link" id="export-nav"><span>↓</span> Export traces</button>
+    <button class="nav-link" id="reset-nav"><span>↻</span> Load sample</button>
+    <div class="sidebar-note"><span class="dot amber"></span><div><strong>Demo environment</strong><p>No live ingestion. All processing stays in this browser.</p></div></div>
+    <footer>v1.0 <span>·</span> Built by Mohanish K V</footer>
+  </aside>
+  <main>
+   <header class="topbar"><div class="crumb"><span>Workspace</span><b>/</b><strong id="crumb">Overview</strong></div><div class="top-actions"><span id="source-tag" class="source-tag"><span class="dot amber"></span> SYNTHETIC DATA</span><button id="import-top" class="btn secondary">↑ Import</button></div></header>
+   <section class="page" id="overview">
+    <div class="page-header"><div><div class="eyebrow">// 01 · OBSERVE</div><h1>Know your AI.</h1><p>Understand every request, find bottlenecks, and quantify quality.</p></div><button class="btn primary" id="export-top">↓ Export JSON</button></div>
+    <div class="info-bar"><div><span class="dot amber"></span> <strong>Simulation mode</strong> <span>· Explore generated or imported traces. No live model is connected.</span></div><button class="text-btn" id="reload-sample">Reload sample ↗</button></div>
+    <div class="filters" id="filters"><label>MODEL<select id="model"><option value="">All models</option></select></label><label>WORKFLOW<select id="workflow"><option value="">All workflows</option></select></label><label>STATUS<select id="status"><option value="">All statuses</option><option value="success">Success</option><option value="error">Error</option><option value="timeout">Timeout</option></select></label><label class="search-label">SEARCH<input id="search" placeholder="Trace ID or workflow…"></label><button id="clear" class="btn secondary">Reset</button></div>
+    <div id="metric-grid" class="metric-grid" aria-live="polite"></div>
+    <div class="panel-grid">
+      <section class="card graph-card"><div class="panel-head"><div><h2>Request latency</h2><p>P95 latency by time bucket · milliseconds</p></div><span class="legend"><i></i>P95</span></div><div id="latency-chart" class="chart"></div><div id="chart-note" class="chart-note"></div></section>
+      <section class="card breakdown"><div class="panel-head"><div><h2>Model distribution</h2><p>Request volume &amp; spend</p></div><span class="mini-label">GROUPED</span></div><div id="distribution"></div></section>
+    </div>
+    <section class="card alerts-preview"><div class="panel-head"><div><h2>Signals requiring attention</h2><p>Calculated from the current selection and threshold settings.</p></div><a href="#alerts" class="text-btn">Configure alerts ↗</a></div><div id="alert-preview" class="alert-list"></div></section>
+    <section class="card" id="traces"><div class="panel-head"><div><div class="eyebrow">// 02 · INSPECT</div><h2>Trace explorer</h2><p id="trace-count">Explore every request</p></div><button class="btn secondary" id="export-filtered">↓ Export selection</button></div><div class="table-wrap"><table><thead><tr><th>TRACE ID</th><th>WORKFLOW</th><th>MODEL</th><th>STATUS</th><th>LATENCY</th><th>TOKENS</th><th>COST</th><th>QUALITY</th><th><span class="sr-only">Details</span></th></tr></thead><tbody id="trace-table"></tbody></table></div><div class="pagination"><button class="btn secondary" id="prev">← Previous</button><span id="page-count"></span><button class="btn secondary" id="next">Next →</button></div></section>
+    <section class="card" id="evaluations"><div class="panel-head"><div><div class="eyebrow">// 03 · EVALUATE</div><h2>Deterministic evaluation</h2><p>Rule outcomes, not a claim of automated semantic judging.</p></div><span class="mini-label">RULE-BASED</span></div><div class="rule-grid" id="rule-grid"></div><details class="formula"><summary>How the metrics are computed</summary><p>P95 is nearest-rank percentile: sorted latency at ceil(0.95 × count) − 1. Cost = (input tokens × input price + output tokens × output price) ÷ 1,000,000 USD. Tokens are the sum of input and output counts. Error rate = failed or timed-out traces ÷ total. Mean quality uses supplied scores only; missing scores are excluded. Evaluation compares each trace to the configured budgets. Missing quality is not a pass or a fail.</p><p>Sample prices and quality scores are invented for illustration; imported rates and quality scores are user-supplied. No LLM or evaluator service is called.</p></details></section>
+    <section class="card" id="alerts"><div class="panel-head"><div><div class="eyebrow">// 04 · SIMULATE</div><h2>Alert thresholds</h2><p>Adjust boundaries and see how alert conditions change.</p></div><button id="defaults" class="btn secondary">Reset defaults</button></div><form id="rules-form" class="rule-form"><label>Max P95 / trace latency (ms)<input id="rule-latency" type="number" min="0" max="10000000" step="100" required></label><label>Max cost per trace (USD)<input id="rule-cost" type="number" min="0" max="1000000" step="0.001" required></label><label>Minimum quality (%)<input id="rule-quality" type="number" min="0" max="100" step="1" required></label><label>Maximum error rate (%)<input id="rule-errors" type="number" min="0" max="100" step="1" required></label><button type="submit" class="btn primary">Apply thresholds</button></form><div id="full-alerts" class="alert-list"></div><p class="muted bottom-note">Alerts are computed locally against the filtered dataset. Notifications are not sent, and no background monitoring is running.</p></section>
+    <footer class="page-footer"><span>Signal Observatory · Portfolio project</span><span>Local-first · No credentials required</span></footer>
+   </section>
+  </main>
+  <input id="file" type="file" accept="application/json,.json" hidden>
+  <dialog id="trace-dialog"><div id="trace-detail"></div><button class="btn secondary dialog-close" id="close-dialog">Close details</button></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/main.mjs"></script>
+</body>
+</html>

@@ -9,3 +9,9 @@ An interactive portfolio highlighting my work in AI engineering, agentic systems
 The interface is responsive, with reduced-motion support and animation controls.
 
 [GitHub](https://github.com/kv-mohanish) · [LinkedIn](https://www.linkedin.com/in/mohanish-kv)
+
+## Interactive projects
+
+- **[TalentGraph](projects/talentgraph)** — React/Vite talent intelligence workspace with explainable deterministic skill coverage and synthetic profiles.
+- **[Atlas Agents](projects/atlas-agents)** — Node.js multi-agent workflow engine with evidence-grounded local tools and transparent execution traces; no external LLM calls.
+- **[Signal Observatory](projects/signal-observatory)** — JavaScript trace observability dashboard with synthetic traces, latency/cost metrics, thresholds and data import/export.

@@ -30,13 +30,18 @@ class TestPortfolio(unittest.TestCase):
                 if url.fragment:
                     self.assertIn(url.fragment, parser.ids, ref)
 
-    def test_content_and_concept_labels(self):
+    def test_content_and_lab_labels(self):
         html = (ROOT / "index.html").read_text()
         self.assertIn("Thaniya Technologies", html)
         self.assertIn("Technical Trainer", html)
         self.assertNotIn("IEEE", html)
         self.assertNotIn("Srinivas Institute", html)
-        self.assertEqual(html.count("Concept · not built yet"), 3)
+        lab = html.split('<section id="lab"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(lab.count("Built prototype"), 3)
+        self.assertNotIn("Concept · not built yet", html)
+        for project in ("talentgraph", "atlas-agents", "signal-observatory"):
+            self.assertIn(f"https://github.com/kv-mohanish/mohanish-portfolio/tree/main/projects/{project}", html)
+            self.assertTrue((ROOT.parent / "projects" / project / "package.json").is_file())
 
     def test_deployment_config(self):
         import json

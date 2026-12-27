@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {match,ROLES,SEED,filtered,validateImport,updateStage,stageCounts,coverage,exportCsv,distinctSkills} from '../src/model.js';
+test('matching explains required and preferred weighted coverage',()=>{const r=match(SEED[0],ROLES[0]);assert.equal(r.score,92);assert.equal(r.required.matched.length,4);assert.deepEqual(r.preferred.missing,['Docker']);});
+test('normalization, duplicates and unknown skills do not inflate scores',()=>{const r=match({skills:[' python ','PYTHON','unknown']},{required:['Python','Python'],preferred:['Python','SQL']});assert.equal(r.score,67);assert.deepEqual(r.required.matched,['Python']);assert.deepEqual(distinctSkills(['a',' A ','b']),['a','b']);});
+test('filter by search and stage and order',()=>{const a=filtered(SEED,{query:'Python',stage:'Review',skill:'',sort:'coverage',role:ROLES[0]});assert.deepEqual(a.map(c=>c.id),['TG-101','TG-104']);});
+test('manual pipeline update is immutable',()=>{const a=updateStage(SEED,'TG-101','Interview');assert.equal(a[0].stage,'Interview');assert.equal(SEED[0].stage,'Review');assert.equal(stageCounts(a).Interview,3);assert.throws(()=>updateStage(SEED,'TG-101','Hire'));});
+test('import validates structure, unique ID and stage',()=>{const data=[{...SEED[0],id:'NEW-1'}];assert.equal(validateImport(data,SEED)[0].id,'NEW-1');assert.throws(()=>validateImport([SEED[0]],SEED));assert.throws(()=>validateImport([{...SEED[0],stage:'Hire'}]));assert.throws(()=>validateImport([{...SEED[0],skills:[]} ]));});
+test('CSV protects formulas and escapes quotes; coverage counts',()=>{const out=exportCsv([{...SEED[0],label:'=SUM(1,2)'}],ROLES[0]);assert.ok(out.includes('"\'=SUM(1,2)"'));assert.equal(coverage(SEED,ROLES[0]).find(x=>x.skill==='Python').count,3);});
