@@ -1,5 +1,7 @@
 # Signal Observatory
 
+**[Open live demo ↗](https://mohanish-signal-observatory.vercel.app/)**
+
 An interactive, local-first LLM observability and evaluation dashboard. This portfolio project uses reproducible synthetic request traces (fake model names and illustrative token pricing), or accepts JSON traces supplied by the person using it. It does not contact an LLM, monitor a live service, store data on a server, or produce semantic quality judgments.
 
 ## Features
