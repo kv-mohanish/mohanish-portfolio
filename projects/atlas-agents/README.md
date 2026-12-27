@@ -1,5 +1,7 @@
 # Atlas Agents
 
+**[Open live demo ↗](https://mohanish-atlas-agent.vercel.app/)**
+
 A runnable, evidence-grounded multi-agent orchestration workspace. Provide an objective and 1–16 text sources, let a planner choose and execute an agent dependency graph, inspect each agent/tool trace, and download the resulting evidence report as JSON.
 
 **Deterministic local mode.** This application runs actual local tools, not an LLM, external search, or simulated AI API calls. All sample documents are fictional. Generated reports extract text and numerical observations from supplied documents; they do not verify claims, normalize numbers, or invent missing evidence.
