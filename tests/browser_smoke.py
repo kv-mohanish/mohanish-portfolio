@@ -62,6 +62,19 @@ try:
             mobile.screenshot(path="/tmp/portfolio-arcade-mobile-work.png")
         mobile.get_by_role("button",name="Resume animation").click()
         assert mobile.get_by_role("button",name="Pause animation").get_attribute("aria-pressed") == "false"
+        # Guard the mobile typography against excessively tight letter tracking.
+        for width in (320, 390, 430, 768):
+            phone = browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce", is_mobile=True, has_touch=True)
+            phone.goto(URL, wait_until="networkidle")
+            assert phone.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+            assert phone.locator("h2, h3").evaluate_all("""headings => headings.every(h => {
+                const style = getComputedStyle(h);
+                return parseFloat(style.letterSpacing) >= 0 &&
+                       parseFloat(style.wordSpacing) > 0 &&
+                       parseFloat(style.lineHeight) >= parseFloat(style.fontSize) &&
+                       h.scrollWidth <= h.clientWidth + 2;
+            })"""), width
+            phone.close()
         assert not errors,errors
         browser.close()
     print("Desktop/mobile portfolio, animation controls, reduced motion and navigation passed")
