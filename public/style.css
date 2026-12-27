@@ -93,3 +93,16 @@ footer{background:#172a4b;color:#cad9eb;border-color:#4f779a}
 @media(max-width:390px){header nav{gap:7px;font-size:11px}header{padding:0 10px}.motion-toggle{padding:5px}.featured-grid .project-body{padding:15px}.project-links{gap:11px}}
 
 .glass a:focus-visible,.featured-grid a:focus-visible,.featured-grid summary:focus-visible{outline-color:#175779}
+
+/* Keep headings compact, but leave a visible gap between words on phone fonts. */
+h2{letter-spacing:-.025em;word-spacing:.045em;line-height:1.12}
+.hero h1{letter-spacing:-.035em;line-height:.98}
+.experience h3,.project h3,.lab-list h3{letter-spacing:-.015em;word-spacing:.035em;line-height:1.2}
+@media(max-width:870px){
+  .hero h1{font-size:clamp(49px,13.5vw,100px);letter-spacing:0;word-spacing:.08em;line-height:1.06}
+  h2{font-size:clamp(30px,7.4vw,48px);letter-spacing:0;word-spacing:.09em;line-height:1.16;text-wrap:balance}
+  .contact h2{font-size:clamp(42px,11vw,76px)}
+  .experience h3,.project h3,.lab-list h3{letter-spacing:0;word-spacing:.07em;line-height:1.25}
+  .hero-sub{letter-spacing:0;word-spacing:.035em;line-height:1.4}
+  .intro,.lead,.experience p,.experience li,.project-body p,.lab-list p{letter-spacing:.005em;word-spacing:.025em;line-height:1.65}
+}
