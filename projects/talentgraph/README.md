@@ -1,5 +1,7 @@
 # TalentGraph — Talent Intelligence Studio
 
+**[Open live demo ↗](https://talentgraph-sepia.vercel.app/)**
+
 An interactive, browser-only talent operations portfolio project. Built with React 19, Vite and a deterministic, independently tested JavaScript matching engine. All included candidates are synthetic profile labels, not real people.
 
 ## Run locally
